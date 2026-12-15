@@ -1,0 +1,364 @@
+.record,
+.art {
+  position: relative;
+}
+.hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 7px;
+}
+.hit:focus-visible {
+  outline-offset: -3px;
+}
+.listen,
+.round,
+.songPlay {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  background: var(--paper);
+  color: var(--olive);
+  flex: none;
+}
+.listen {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  opacity: 0;
+  transition: 0.2s;
+  box-shadow: 0 1px 12px #0002;
+}
+.listen:focus-visible,
+.listen.current,
+.crop:hover .listen,
+.record:hover .listen,
+.art:hover .listen,
+.art .listen {
+  opacity: 1;
+}
+.rows .listen {
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: 36px;
+  height: 36px;
+}
+.rows .listen svg {
+  display: block;
+}
+.round,
+.listen:hover,
+.songPlay.current,
+.songPlay:hover {
+  background: var(--olive);
+  color: white;
+}
+.round:hover {
+  background: #323d28;
+  color: white;
+}
+.detail {
+  overflow-wrap: anywhere;
+}
+.detailNav,
+.detailNav button,
+.song,
+.metrics,
+.player:not([hidden]),
+.now,
+.transport,
+.timeline,
+.sound {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.detailNav {
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+.detailNav button {
+  min-height: 42px;
+  gap: 8px;
+}
+.detailNav button:first-child {
+  margin-right: auto;
+}
+.detailNav button:last-child {
+  padding: 10px;
+  color: #f59e93;
+}
+.intro {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  align-items: center;
+  gap: 5%;
+  margin-bottom: 40px;
+}
+.intro.wide {
+  grid-template-columns: 48% 1fr;
+}
+.art img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 9px;
+}
+.wide img {
+  aspect-ratio: 1.45;
+}
+.intro h1 {
+  margin: 14px 0 6px;
+  font-size: clamp(49px, 5vw, 80px);
+}
+.by {
+  font-size: 20px;
+}
+.intro p {
+  max-width: 52ch;
+  line-height: 1.6;
+}
+.detailBody {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 7%;
+  padding-top: 32px;
+}
+.detailBody section:only-child {
+  grid-column: 1/-1;
+  max-width: 620px;
+}
+.detailBody h2 {
+  font-size: 36px;
+  margin-bottom: 14px;
+}
+.song {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.song span {
+  margin-right: auto;
+  font-weight: 500;
+}
+.song small {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.songPlay {
+  background: #242424;
+  width: 36px;
+  height: 36px;
+}
+.songPlay svg {
+  width: 14px;
+}
+.song:last-of-type {
+  margin-bottom: 14px;
+}
+.metrics {
+  gap: 12%;
+  margin-top: 20px;
+  font: clamp(28px, 2.65vw, 44px) var(--serif);
+}
+.metrics small {
+  font:
+    13px "Geist Variable",
+    sans-serif;
+  display: block;
+  color: var(--muted);
+}
+.player {
+  position: fixed;
+  bottom: 0;
+  left: var(--side);
+  right: 0;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  padding: 12px 3vw;
+  height: 78px;
+  box-shadow: 0 -6px 24px #22231f08;
+  z-index: 3;
+}
+.player video {
+  position: absolute;
+  right: 3vw;
+  bottom: 90px;
+  width: min(400px, 90vw);
+  aspect-ratio: 16/9;
+  background: black;
+  border-radius: 8px;
+  box-shadow: 0 4px 30px #0003;
+}
+.player video:fullscreen {
+  width: 100%;
+  height: 100%;
+}
+.player button:not(.round, .now) {
+  padding: 8px;
+}
+.now {
+  width: 24%;
+  min-width: 0;
+  text-align: left;
+}
+.now img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.now span,
+.now small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.timeline {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  flex: 1;
+}
+.player input {
+  accent-color: var(--olive);
+  height: 26px;
+  min-width: 0;
+  cursor: pointer;
+}
+.timeline input {
+  width: 100%;
+}
+.sound,
+.transport {
+  gap: 3px;
+}
+.sound input {
+  width: 76px;
+}
+body:has(.player:not([hidden])) main {
+  padding-bottom: 165px;
+}
+body:has(.player:not([hidden])) [role="status"] {
+  bottom: 95px;
+}
+@media (hover: none), (max-width: 800px) {
+  .listen {
+    opacity: 1;
+  }
+}
+@media (max-width: 960px) {
+  .player {
+    left: 0;
+  }
+}
+@media (max-width: 800px) {
+  .intro,
+  .intro.wide {
+    grid-template-columns: 40% 1fr;
+    gap: 26px;
+  }
+  .detailBody {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+}
+@media (max-width: 700px) {
+  .intro,
+  .intro.wide,
+  .detailBody {
+    grid-template-columns: 100%;
+    gap: 26px;
+  }
+  .detailNav {
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+  }
+  .art {
+    width: 100%;
+    max-width: 390px;
+    margin: auto;
+  }
+  .intro {
+    margin-bottom: 25px;
+  }
+  .intro h1 {
+    font-size: 46px;
+  }
+  .intro .primary {
+    padding-inline: 12px;
+  }
+  .player:not([hidden]) {
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    padding: 10px 12px;
+    gap: 4px;
+    flex-wrap: wrap;
+    height: 110px;
+  }
+  .now {
+    width: auto;
+    flex: 1;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .now img {
+    width: 38px;
+    height: 38px;
+  }
+  .timeline {
+    order: 4;
+    flex: 1 1 55%;
+    gap: 6px;
+  }
+  .sound {
+    order: 5;
+  }
+  .sound input {
+    width: 58px;
+  }
+  .player video {
+    bottom: 115px;
+    width: min(94vw, 46vh);
+  }
+  body:has(.player:not([hidden])) main {
+    padding-bottom: 225px;
+  }
+  body:has(.player:not([hidden])) [role="status"] {
+    bottom: 200px;
+  }
+  .song {
+    gap: 9px;
+  }
+}
+
+@media (max-width: 700px) {
+  .player:not([hidden]) {
+    bottom: calc(65px + env(safe-area-inset-bottom));
+    padding: 9px 12px 13px;
+    align-content: start;
+  }
+  .player .now {
+    flex: 1 1 35%;
+  }
+  .player .timeline {
+    flex: 1 1 54%;
+  }
+  .player button:not(.now, .round) {
+    padding: 7px;
+  }
+}
+@media (max-width: 360px) {
+  .now img {
+    display: none;
+  }
+  .player .now {
+    flex-basis: 30%;
+  }
+}
+body:has(video:not([hidden])) main {
+  padding-bottom: 470px;
+}

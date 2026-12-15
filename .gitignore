@@ -1,0 +1,14 @@
+node_modules
+.next
+*.log
+*.tsbuildinfo
+.env*
+.vercel
+
+out/
+coverage/
+.DS_Store
+Thumbs.db
+*.pem
+next-env.d.ts
+.qa-tools/
